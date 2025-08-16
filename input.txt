@@ -1,0 +1,85 @@
+tests, examples/FLPr_100_100_01.txt, examples/FLPr_100_100_02.txt, examples/FLPr_100_100_03.txt, examples/FLPr_100_100_04.txt, examplesNew/FLPr_100_100_0.txt, examplesNew/FLPr_100_100_1.txt, examplesNew/FLPr_100_100_2.txt, examples/FLPr_100_100_03.txt
+clients, 30
+leader, 2, 5, 10, 20
+follower, 2, 5, 10
+VND_1_1_FI_I
+VND_1_2_FI_I
+VND_2_1_FI_I
+VND_1_1_FI
+VND_1_2_FI
+VND_2_1_FI
+VND_1_EX
+VND_1_EX_I
+MD
+HP
+UM
+VND_1_1_BI_I
+VND_1_2_BI_I
+VND_2_1_BI_I
+VND_1_1_BI
+VND_1_2_BI	
+VND_2_1_BI
+
+clients, 60
+leader, 50
+follower, 2, 5, 10
+VND_1_1_FI_I
+VND_1_2_FI_I
+VND_2_1_FI_I
+VND_1_1_FI
+VND_1_2_FI
+VND_2_1_FI
+VND_1_EX
+VND_1_EX_I
+MD
+HP
+UM
+VND_1_1_BI_I
+VND_1_2_BI_I
+VND_2_1_BI_I
+VND_1_1_BI
+VND_1_2_BI	
+VND_2_1_BI
+
+tests, examples/FLPr_100_100_05.txt, examples/FLPr_100_100_06.txt, examples/FLPr_100_100_07.txt, examples/FLPr_100_100_08.txt, examples/FLPr_100_100_09.txt, examples/FLPr_100_100_10.txt,	examplesNew/FLPr_100_100_4.txt, examplesNew/FLPr_100_100_5.txt, examplesNew/FLPr_100_100_6.txt,	examplesNew/FLPr_100_100_7.txt,	examplesNew/FLPr_100_100_8.txt,	examplesNew/FLPr_100_100_9.txt,
+clients, 30
+leader, 2, 5, 10, 20
+follower, 2, 5, 10
+VND_1_1_FI_I
+VND_1_2_FI_I
+VND_2_1_FI_I
+VND_1_1_FI
+VND_1_2_FI
+VND_2_1_FI
+VND_1_EX
+VND_1_EX_I
+MD
+HP
+UM
+VND_1_1_BI_I
+VND_1_2_BI_I
+VND_2_1_BI_I
+VND_1_1_BI
+VND_1_2_BI	
+VND_2_1_BI
+
+clients, 60
+leader, 50
+follower, 2, 5, 10
+VND_1_1_FI_I
+VND_1_2_FI_I
+VND_2_1_FI_I
+VND_1_1_FI
+VND_1_2_FI
+VND_2_1_FI
+VND_1_EX
+VND_1_EX_I
+MD
+HP
+UM
+VND_1_1_BI_I
+VND_1_2_BI_I
+VND_2_1_BI_I
+VND_1_1_BI
+VND_1_2_BI	
+VND_2_1_BI

@@ -111,20 +111,24 @@ int main()
 {
 	const std::chrono::milliseconds timeLimit(3600 * 1000);
 
-	std::ifstream input("");
-	std::fstream output("");
+	std::ifstream input("input.txt");
+	std::fstream output;
 
 	std::vector<std::string> testPaths;
 	std::vector<int> leaderFacCount; 
 	std::vector<int> followerFacCount;
 	std::vector<int> clientCount;
 	std::string mode;
-	
+
 	std::string prevFileData;
-	std::copy(
-		std::istream_iterator<char>(output),
-		std::istream_iterator<char>(),
-		std::insert_iterator<std::string>(prevFileData, prevFileData.begin()));
+
+	output.open("output.txt", std::ios_base::in);
+	std::string line;
+	while (std::getline(output, line))
+	{
+		prevFileData += line;
+	}
+	output.close();
 
 	auto Calc = [&]()
 		{
@@ -149,47 +153,99 @@ int main()
 							int income = 0;
 							std::chrono::milliseconds time;
 
-							if (mode == "VND_1_1_FI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_1_2_FI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_2_1_FI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_1_1_FI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
-							else if (mode == "VND_1_2_FI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
-							else if (mode == "VND_2_1_FI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
-							else if (mode == "VND_1_EX")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, timeLimit);
-							else if (mode == "VND_1_EX_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::UnlimitedStack, timeLimit);
-							else if (mode == "MD")
-								auto [income, time] = LowerBoundMD(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
-							else if (mode == "HP")
-								auto [income, time] = UpperBoundHP(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
-							else if (mode == "UM")
-								auto [income, time] = LowerBoundUM(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
-							else if (mode == "VND_1_1_BI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_1_2_BI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_2_1_BI_I")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
-							else if (mode == "VND_1_1_BI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::BestImprove, StackMode::NoStack, timeLimit);
-							else if (mode == "VND_1_2_BI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::BestImprove, StackMode::NoStack, timeLimit);
-							else if (mode == "VND_2_1_BI")
-								auto [income, time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::BestImprove, StackMode::NoStack, timeLimit);
+							if (mode == "VND_1_1_FI_I"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_2_FI_I") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}	
+							else if (mode == "VND_2_1_FI_I"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_1_FI"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_2_FI"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_2_1_FI"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::FirstImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_EX"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_EX_I"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::UnlimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "MD"){
+								auto [_income, _time] = LowerBoundMD(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "HP"){
+								auto [_income, _time] = UpperBoundHP(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "UM"){
+								auto [_income, _time] = LowerBoundUM(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_1_BI_I"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_2_BI_I") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_2_1_BI_I") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::BestImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_1_BI") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::BestImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_1_2_BI") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 2, VndMode::BestImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "VND_2_1_BI") {
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 2, 1, VndMode::BestImprove, StackMode::NoStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
 							else
 								assert(false);
-
+	
 							std::string result = std::to_string(income) + " " + std::to_string(time.count() / 1000.0f);
-
 							std::cout << key << " " << result << std::endl;
+							output.open("output.txt", std::ios_base::out | std::ios_base::app);
 							output << key << " " << result << std::endl;
+							output.close();
 						}
 					}
 				}
@@ -197,7 +253,7 @@ int main()
 		};
 
 	std::string line;
-	while (std::getline(input, line)) {
+	while (std::getline(input, line))
 	{
 		auto args = SplitAndDelSpace(line, ',');
 		if (args.size() > 1)

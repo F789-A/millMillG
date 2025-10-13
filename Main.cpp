@@ -6,8 +6,13 @@
 
 #include <cassert>
 
+#include <stdio.h>
+#include <ctime>
+
 #include "LeaderVnd.h"
 #include "LowerUpperBounds.h"
+
+#pragma warning(disable : 4996)
 
 std::vector<std::string> SplitAndDelSpace(const std::string& strIn, const char sep)
 {
@@ -140,6 +145,10 @@ int main()
 					{
 						for (const auto& inputFile : testPaths)
 						{
+							time_t seconds = time(NULL);
+							tm* timeinfo = localtime(&seconds);
+							std::cout << asctime(timeinfo) << std::endl;
+
 							std::string key = mode + " " + std::to_string(clCount) + " " +
 								std::to_string(lfc) + " " + std::to_string(ffc) + " " + inputFile;
 

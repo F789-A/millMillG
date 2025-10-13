@@ -87,7 +87,7 @@ std::tuple<ivector, itable, itable, ivector, ivector> ReadInstance(const std::st
 	ivector leaderUpperBound(leaderFacilityCount);
 	for (int i = 0; i < leaderFacilityCount; ++i)
 	{
-		leaderUpperBound[i] = std::numeric_limits<float>::min();
+		leaderUpperBound[i] = std::numeric_limits<int>::min();
 		for (int j = 0; j < clientCount; ++j)
 		{
 			leaderUpperBound[i] = std::max(leaderUpperBound[i], std::max(0, budgets[j] - costsLeader[i][j]));
@@ -97,7 +97,7 @@ std::tuple<ivector, itable, itable, ivector, ivector> ReadInstance(const std::st
 	ivector followerUpperBound(followerCount);
 	for (int i = 0; i < followerCount; ++i)
 	{
-		followerUpperBound[i] = std::numeric_limits<float>::min();
+		followerUpperBound[i] = std::numeric_limits<int>::min();
 		for (int j = 0; j < clientCount; ++j)
 		{
 			followerUpperBound[i] = std::max(followerUpperBound[i], std::max(0, budgets[j] - costsFollower[i][j]));
@@ -123,10 +123,10 @@ int main()
 	std::string prevFileData;
 
 	output.open("output.txt", std::ios_base::in);
-	std::string line;
-	while (std::getline(output, line))
+	std::string line1;
+	while (std::getline(output, line1))
 	{
-		prevFileData += line;
+		prevFileData += line1;
 	}
 	output.close();
 

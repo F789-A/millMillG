@@ -6,7 +6,8 @@
 
 static GRBEnv env = GRBEnv();
 
-std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const itable& transCosts, const ivector& pricesUB, const std::optional<ivector>& startSolution)
+std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const itable& transCosts, const ivector& pricesUB, 
+    const std::optional<ivector>& startSolution, std::optional<double> timeLimitSec)
 {
     const int facilitiesCount = pricesUB.size();
     const int clientsCount = budgets.size();
@@ -15,6 +16,10 @@ std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const i
     GRBModel model = GRBModel(env);
     model.set(GRB_IntParam_OutputFlag, 0);
     model.set(GRB_IntAttr_ModelSense, GRB_MAXIMIZE);
+    if (timeLimitSec)
+    {
+        model.set(GRB_DoubleParam_TimeLimit, *timeLimitSec);
+    }
 
     GRBVar* p = model.addVars(NULL, NULL, NULL, std::vector<char>(facilitiesCount, GRB_INTEGER).data(), NULL, facilitiesCount);
     GRBVar* x = model.addVars(NULL, NULL, NULL, std::vector<char>(facilitiesCount * clientsCount, GRB_BINARY).data(), NULL, facilitiesCount * clientsCount);
@@ -71,7 +76,12 @@ std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const i
     }
 
     model.optimize();
-    
+
+    if (model.get(GRB_IntAttr_Status) == 9) // timeLimit
+    {
+        throw;
+    }
+
     std::vector<int> prices(facilitiesCount);
     for (int i = 0; i < facilitiesCount; ++i)
         prices[i] = std::lround(p[i].get(GRB_DoubleAttr_X));

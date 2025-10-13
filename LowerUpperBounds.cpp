@@ -120,8 +120,16 @@ std::tuple<int, std::chrono::milliseconds> UpperBoundHP(const ivector& budgets,
 	std::chrono::high_resolution_clock timer;
 	auto startTime = timer.now();
 
-	auto [leaderIncome, _] = SolveSingleLevelProblem(budgets, transCostsLeader, leaderPricesUB);
+	try 
+	{
+		auto [leaderIncome, _] = SolveSingleLevelProblem(budgets, transCostsLeader, leaderPricesUB, std::nullopt, static_cast<double>(timeLimit.count()) / 1000.0f);
 
-	auto deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(timer.now() - startTime);
-	return std::make_tuple(leaderIncome, deltaTime);
+		auto deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(timer.now() - startTime);
+		return std::make_tuple(leaderIncome, deltaTime);
+	}
+	catch (...)
+	{
+		auto deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(timer.now() - startTime);
+		return std::make_tuple(0, deltaTime);
+	}
 }

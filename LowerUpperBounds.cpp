@@ -27,7 +27,7 @@ std::tuple<int, std::chrono::milliseconds> LowerBoundUM(const ivector& budgets,
 		}
 
 		std::fill(prices.begin(), prices.end(), p);
-		auto [leaderNewIncome, _, __] = SolveCooperativeProblem(prices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
+		auto [leaderNewIncome, _, __] = GurobiSolver::SolveCooperativeProblem(prices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
 		leaderIncome = std::max(leaderIncome, leaderNewIncome);
 	}
 
@@ -122,7 +122,7 @@ std::tuple<int, std::chrono::milliseconds> UpperBoundHP(const ivector& budgets,
 
 	try 
 	{
-		auto [leaderIncome, _] = SolveSingleLevelProblem(budgets, transCostsLeader, leaderPricesUB, std::nullopt, static_cast<double>(timeLimit.count()) / 1000.0f);
+		auto [leaderIncome, _] = GurobiSolver::SolveSingleLevelProblem(budgets, transCostsLeader, leaderPricesUB, std::nullopt, std::nullopt);
 
 		auto deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(timer.now() - startTime);
 		return std::make_tuple(leaderIncome, deltaTime);
@@ -130,6 +130,6 @@ std::tuple<int, std::chrono::milliseconds> UpperBoundHP(const ivector& budgets,
 	catch (...)
 	{
 		auto deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(timer.now() - startTime);
-		return std::make_tuple(0, deltaTime);
+		return std::make_tuple(0, std::chrono::milliseconds(3600 * 1000));
 	}
 }

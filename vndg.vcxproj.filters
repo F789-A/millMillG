@@ -39,6 +39,9 @@
     <ClCompile Include="LowerUpperBounds.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ScipFollowerExactSolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ClientProblemSolver.h">
@@ -60,6 +63,9 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="LowerUpperBounds.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ScipFollowerExactSolver.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

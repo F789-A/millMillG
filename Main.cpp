@@ -145,10 +145,6 @@ int main()
 					{
 						for (const auto& inputFile : testPaths)
 						{
-							time_t seconds = time(NULL);
-							tm* timeinfo = localtime(&seconds);
-							std::cout << asctime(timeinfo) << std::endl;
-
 							std::string key = mode + " " + std::to_string(clCount) + " " +
 								std::to_string(lfc) + " " + std::to_string(ffc) + " " + inputFile;
 
@@ -157,13 +153,22 @@ int main()
 								continue;
 							}
 
+							time_t seconds = time(NULL);
+							tm* timeinfo = localtime(&seconds);
+							std::cout << asctime(timeinfo) << std::endl;
+
 							auto [budgets, transCostLeader, transCostFollower, leaderUB, followerUB] = ReadInstance(inputFile, lfc, ffc, clCount);
 
 							int income = 0;
 							std::chrono::milliseconds time;
 
-							if (mode == "VND_1_1_FI_I"){
+							if (mode == "VND_1_1_FI_I") {
 								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::LimitedStack, timeLimit);
+								income = _income;
+								time = _time;
+							}
+							else if (mode == "SCIP_LS_EX_I"){
+								auto [_income, _time] = LeaderVnd(budgets, transCostLeader, transCostFollower, leaderUB, followerUB, 1, 1, VndMode::FirstImprove, StackMode::UnlimitedStack, timeLimit);
 								income = _income;
 								time = _time;
 							}

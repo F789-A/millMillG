@@ -4,7 +4,9 @@
 
 #include "gurobi_c++.h"
 
-static GRBEnv env = GRBEnv();
+namespace GurobiSolver
+{
+static GRBEnv env = GRBEnv(true);
 
 std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const itable& transCosts, const ivector& pricesUB, 
     const std::optional<ivector>& startSolution, std::optional<double> timeLimitSec)
@@ -79,7 +81,7 @@ std::tuple<int, ivector> SolveSingleLevelProblem(const ivector& budgets, const i
 
     if (model.get(GRB_IntAttr_Status) == 9) // timeLimit
     {
-        throw;
+        throw std::exception();
     }
 
     std::vector<int> prices(facilitiesCount);
@@ -227,3 +229,4 @@ std::tuple<int, int, ivector> SolveCooperativeProblem(const ivector& leaderPrice
 
     return std::make_tuple(std::lround(model.get(GRB_DoubleAttr_ObjVal)), followerIncome, prices);
 }
+};

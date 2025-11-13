@@ -1,6 +1,7 @@
 #include "LeaderVnd.h"
 
 #include "FollowerExactSolver.h"
+#include "ScipFollowerExactSolver.h"
 #include "FollowerVnd.h"
 #include "FlipIterator.h"
 
@@ -29,7 +30,7 @@ std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 		l /= 2;
 	}
 
-	auto [leaderIncome, followerIncome, followerPrices] = SolveCooperativeProblem(leaderPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
+	auto [leaderIncome, followerIncome, followerPrices] = ScipSolver::SolveCooperativeProblem(leaderPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
 
 	int stackSize = 1;
 	if (stackMode == StackMode::NoStack)
@@ -94,7 +95,7 @@ std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 			{
 				return std::make_tuple(leaderIncome, timeLimit);
 			}
-			auto [leaderIncomeOnRecord, followerIncomeOnRecord, followerPricesOnRecord] = SolveCooperativeProblem(leaderNewPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB, followerHint);
+			auto [leaderIncomeOnRecord, followerIncomeOnRecord, followerPricesOnRecord] = ScipSolver::SolveCooperativeProblem(leaderNewPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB, followerHint);
 
 			if (leaderIncomeOnRecord > leaderIncome)
 			{
@@ -159,7 +160,7 @@ std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 			}
 
 			const ivector& tmpLeaderPrices = *flipIterator;
-			auto [tmpLeaderIncome, _, __] = SolveCooperativeProblem(tmpLeaderPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
+			auto [tmpLeaderIncome, _, __] = GurobiSolver::SolveCooperativeProblem(tmpLeaderPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB);
 
 			if (tmpLeaderIncome > leaderIncomeOnRecord)
 			{

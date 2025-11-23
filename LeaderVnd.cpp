@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 	const itable& transCostsLeader,
@@ -95,10 +96,20 @@ std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 			{
 				return std::make_tuple(leaderIncome, timeLimit);
 			}
-			auto [leaderIncomeOnRecord, followerIncomeOnRecord, followerPricesOnRecord] = ScipSolver::SolveCooperativeProblem(leaderNewPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB, followerHint);
+			auto [leaderIncomeOnRecord, followerIncomeOnRecord, followerPricesOnRecord] = GurobiSolver::SolveCooperativeProblem(leaderNewPrices, budgets, transCostsLeader, transCostsFollower, followerPricesUB, followerHint);
 
 			if (leaderIncomeOnRecord > leaderIncome)
 			{
+				std::cout <<  "------------------------" << std::endl;
+				for (auto p : leaderNewPrices)
+					std::cout << p << " ";
+				for (auto p : followerPricesOnRecord)
+					std::cout << p << " ";
+				std::cout << std::endl;
+				for (auto p : leaderNewPrices)
+					std::cout << p << " ";
+				std::cout << std::endl;
+				std::cout << leaderIncomeOnRecord << " " << followerIncomeOnRecord << std::endl;
 				leaderPrices = leaderNewPrices;
 				leaderIncome = leaderIncomeOnRecord;
 				followerPrices = followerPricesOnRecord;

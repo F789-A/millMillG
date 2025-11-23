@@ -1,5 +1,5 @@
-tests, examples/FLPr_100_100_01.txt, examples/FLPr_100_100_02.txt, examples/FLPr_100_100_03.txt, examples/FLPr_100_100_04.txt
-clients, 60
-leader, 50
-follower, 2, 5, 10
-SCIP_LS_EX_I
+tests, examples/FLPr_100_100_03.txt
+clients, 30
+leader, 5
+follower, 10
+VND_1_EX_I

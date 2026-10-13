@@ -100,16 +100,6 @@ std::tuple<int, std::chrono::milliseconds> LeaderVnd(const ivector& budgets,
 
 			if (leaderIncomeOnRecord > leaderIncome)
 			{
-				std::cout <<  "------------------------" << std::endl;
-				for (auto p : leaderNewPrices)
-					std::cout << p << " ";
-				for (auto p : followerPricesOnRecord)
-					std::cout << p << " ";
-				std::cout << std::endl;
-				for (auto p : leaderNewPrices)
-					std::cout << p << " ";
-				std::cout << std::endl;
-				std::cout << leaderIncomeOnRecord << " " << followerIncomeOnRecord << std::endl;
 				leaderPrices = leaderNewPrices;
 				leaderIncome = leaderIncomeOnRecord;
 				followerPrices = followerPricesOnRecord;
